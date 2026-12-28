@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GK Telugu Bit Bank - Manifest",
+  "type": "object",
+  "required": ["schemaVersion", "contentVersion", "subjects", "folders", "topics", "parts"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "contentVersion": { "type": "string", "minLength": 1 },
+    "lastUpdated": { "type": ["string", "null"] },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "nameTe"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "nameTe": { "type": "string", "pattern": "[\\u0C00-\\u0C7F]" },
+          "icon": { "type": ["string", "null"] },
+          "sortOrder": { "type": "integer" },
+          "isActive": { "type": "boolean" }
+        }
+      }
+    },
+    "folders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subjectId", "nameTe"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "subjectId": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "parentId": { "type": ["string", "null"], "pattern": "^[A-Za-z0-9_-]+$" },
+          "nameTe": { "type": "string", "pattern": "[\\u0C00-\\u0C7F]" },
+          "descriptionTe": { "type": ["string", "null"] },
+          "sortOrder": { "type": "integer" },
+          "isActive": { "type": "boolean" }
+        }
+      }
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "subjectId", "folderId", "nameTe"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "subjectId": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "folderId": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "nameTe": { "type": "string", "pattern": "[\\u0C00-\\u0C7F]" },
+          "descriptionTe": { "type": ["string", "null"] },
+          "sortOrder": { "type": "integer" },
+          "isActive": { "type": "boolean" }
+        }
+      }
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "topicId", "partNumber", "titleTe", "filePath", "sha256"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "topicId": { "type": "string", "pattern": "^[A-Za-z0-9_-]+$" },
+          "partNumber": { "type": "integer", "minimum": 1 },
+          "titleTe": { "type": "string", "pattern": "[\\u0C00-\\u0C7F]" },
+          "filePath": { "type": "string", "pattern": "^(?!\\/)(?!.*\\.\\.)(?!.*\\\\).+" },
+          "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+          "sizeBytes": { "type": ["integer", "null"] },
+          "questionCount": { "type": "integer", "const": 10 },
+          "updatedAt": { "type": ["string", "null"] },
+          "isActive": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

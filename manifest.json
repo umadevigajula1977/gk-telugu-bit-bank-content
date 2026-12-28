@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "sample-v1.0.0",
+  "lastUpdated": "2026-12-28T00:00:00Z",
+  "subjects": [
+    {
+      "id": "SAMPLE-ASTRONOMY",
+      "nameTe": "నమూనా: ఖగోళ శాస్త్రం",
+      "icon": "science",
+      "sortOrder": 1,
+      "isActive": true
+    }
+  ],
+  "folders": [
+    {
+      "id": "SAMPLE-SOLAR",
+      "subjectId": "SAMPLE-ASTRONOMY",
+      "parentId": null,
+      "nameTe": "నమూనా: సౌర వ్యవస్థ",
+      "descriptionTe": "పరీక్ష కోసం రూపొందించిన నమూనా ఫోల్డర్",
+      "sortOrder": 1,
+      "isActive": true
+    }
+  ],
+  "topics": [
+    {
+      "id": "SAMPLE-PLANETS",
+      "subjectId": "SAMPLE-ASTRONOMY",
+      "folderId": "SAMPLE-SOLAR",
+      "nameTe": "నమూనా: గ్రహాలు",
+      "descriptionTe": "సౌర వ్యవస్థలోని గ్రహాలపై నమూనా అంశం",
+      "sortOrder": 1,
+      "isActive": true
+    }
+  ],
+  "parts": [
+    {
+      "id": "SAMPLE-PLANETS-P01",
+      "topicId": "SAMPLE-PLANETS",
+      "partNumber": 1,
+      "titleTe": "నమూనా: గ్రహాలు - భాగం 1",
+      "filePath": "subjects/sample-astronomy/sample-solar/sample-planets/part-01.json",
+      "sha256": "77e7597ea2870e95560d32bf590b8ec5562fd522409453839319f0ab87a6417d",
+      "sizeBytes": 8207,
+      "questionCount": 10,
+      "updatedAt": "2026-12-28T00:00:00Z",
+      "isActive": true
+    }
+  ]
+}
